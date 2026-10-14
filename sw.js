@@ -1,25 +1,26 @@
-// sw.js - El motor de Giupi (Actualizado para Auto-Updates y Galería)
-const CACHE_NAME = 'giupi-v6.3'; // Incrementa este número cuando lances grandes cambios
+// sw.js - El motor PWA de Giupi
+const CACHE_NAME = 'giupi-v7';
 
 const assets = [
   '/',
   '/index.html',
+  '/style.css',
   '/muro.html',
   '/categoria.html',
   '/registro.html',
   '/galeria.html',
-  '/app.js',
+  '/sorpresa.html',
   '/firebase-config.js',
   '/giupi.mp3',
   '/giupi.png',
   '/giupi-viajero.png',
   '/giupi-chef.png',
   '/giupi-elegante.png',
+  '/manifest.json',
   '/giupi-explorador.png',
   '/giupi-icon.png'
 ];
 
-// 1. INSTALACIÓN: Forzamos la instalación inmediata del nuevo Service Worker
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(
@@ -27,14 +28,12 @@ self.addEventListener('install', e => {
   );
 });
 
-// 2. ACTIVACIÓN: Borramos cachés viejas automáticamente al actualizar la versión
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys => {
       return Promise.all(
         keys.map(key => {
           if (key !== CACHE_NAME) {
-            console.log('Borrando caché antigua:', key);
             return caches.delete(key);
           }
         })
@@ -43,21 +42,27 @@ self.addEventListener('activate', e => {
   );
 });
 
-// 3. ESTRATEGIA FETCH: Network-First (Primero internet para ver cambios al instante)
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+
+  // Ignorar llamadas a APIs externas (Firebase, ImgBB) y streaming de video/audio parcial
+  const url = e.request.url;
+  if (url.includes('firestore.googleapis.com') || url.includes('api.imgbb.com') || e.request.headers.get('range')) {
+    return;
+  }
 
   e.respondWith(
     fetch(e.request)
       .then(res => {
-        const resClone = res.clone();
-        caches.open(CACHE_NAME).then(cache => {
-          cache.put(e.request, resClone);
-        });
+        // Solo cachear respuestas completas y válidas (status 200)
+        if (res && res.status === 200 && res.type === 'basic') {
+          const resClone = res.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(e.request, resClone);
+          });
+        }
         return res;
       })
-      .catch(() => {
-        return caches.match(e.request);
-      })
+      .catch(() => caches.match(e.request))
   );
 });

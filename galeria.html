@@ -3,146 +3,355 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Giupi - Nuestra Línea de Tiempo</title>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <title>Giupi - Nuestra Historia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background: #020617; min-height: 100vh; margin: 0; padding-bottom: 60px; color: #f1f5f9; overflow-x: hidden; }
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body {
+            background: radial-gradient(circle at 50% 0%, #0f172a 0%, #020617 75%);
+            min-height: 100vh; margin: 0; padding-bottom: 60px; color: #f1f5f9;
+            overflow-x: hidden; overscroll-behavior-y: none;
+        }
 
+        /* 1. CABECERA IMPERIAL + FILTROS */
+        .header-sticky {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 12px;
+        }
         .header-galeria { 
             display: flex; align-items: center; justify-content: space-between; 
-            padding: 20px; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 18px 20px 10px; max-width: 550px; margin: 0 auto;
         }
-        .btn-volver { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: none; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; text-decoration: none; }
-        .titulo-header { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #00d2ff; margin: 0; }
+        .btn-volver {
+            background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; cursor: pointer; text-decoration: none; transition: transform 0.15s;
+        }
+        .btn-volver:active { transform: scale(0.92); }
+        
+        .bloque-titulo { text-align: center; }
+        .titulo-header {
+            font-family: 'Cinzel', serif; font-size: 1.35rem; margin: 0; letter-spacing: 3px;
+            background: linear-gradient(90deg, #fde68a, #fbbf24);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .subtitulo-contador { font-size: 0.68rem; color: #94a3b8; letter-spacing: 1px; text-transform: uppercase; }
 
-        .contenedor-timeline { padding: 20px; display: flex; flex-direction: column; gap: 35px; position: relative; }
-        .contenedor-timeline::before { content: ''; position: absolute; left: 30px; top: 40px; bottom: 20px; width: 2px; background: linear-gradient(to bottom, #00d2ff, #fbbf24, rgba(255,255,255,0.05)); opacity: 0.3; }
+        /* Barra deslizable de cápsulas (Filtros) */
+        .barra-filtros {
+            display: flex; gap: 8px; overflow-x: auto; padding: 4px 20px 2px;
+            max-width: 550px; margin: 0 auto; scrollbar-width: none;
+        }
+        .barra-filtros::-webkit-scrollbar { display: none; }
+        .chip-filtro {
+            background: rgba(30, 41, 59, 0.55); border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8; padding: 6px 14px; border-radius: 20px; font-size: 0.72rem;
+            font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 0.2s;
+        }
+        .chip-filtro.activo {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.15));
+            border-color: #fbbf24; color: #fbbf24; box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+        }
 
-        .hito-timeline { display: flex; gap: 20px; position: relative; animation: tarjetaEntrada 0.5s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        /* 2. LÍNEA DE TIEMPO Y TARJETAS */
+        .contenedor-timeline { padding: 22px 18px; display: flex; flex-direction: column; gap: 28px; position: relative; max-width: 550px; margin: 0 auto; }
+        .contenedor-timeline::before {
+            content: ''; position: absolute; left: 27px; top: 35px; bottom: 25px; width: 2px;
+            background: linear-gradient(to bottom, #00d2ff, #fbbf24, rgba(255,255,255,0.05)); opacity: 0.35;
+        }
+
+        .hito-timeline {
+            display: flex; gap: 16px; position: relative;
+            animation: tarjetaEntrada 0.45s ease-out forwards; opacity: 0; transform: translateY(18px);
+        }
         @keyframes tarjetaEntrada { to { opacity: 1; transform: translateY(0); } }
 
-        .burbuja-fecha { min-width: 22px; height: 22px; background: #00d2ff; border-radius: 50%; border: 4px solid #020617; box-shadow: 0 0 10px #00d2ff; margin-top: 5px; z-index: 5; }
-        .hito-timeline:nth-child(even) .burbuja-fecha { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+        .burbuja-fecha {
+            min-width: 20px; height: 20px; background: #00d2ff; border-radius: 50%;
+            border: 4px solid #020617; box-shadow: 0 0 12px #00d2ff; margin-top: 14px; z-index: 5;
+        }
+        .hito-timeline:nth-child(even) .burbuja-fecha { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; }
 
         .tarjeta-recuerdo { 
-            flex-grow: 1; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255,255,255,0.06);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border-radius: 24px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative; overflow: hidden; flex-grow: 1;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.4));
+            border: 1px solid rgba(255, 255, 255, 0.08); border-top-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.4);
         }
 
-        .meta-recuerdo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .fecha-txt { font-size: 0.8rem; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.5px; }
-        .lugar-txt { font-size: 0.75rem; color: #94a3b8; font-weight: 600; }
-        
-        .mision-titulo { font-size: 0.95rem; font-weight: 600; color: #f1f5f9; margin: 0 0 12px 0; line-height: 1.3; }
+        .marca-agua-giupi {
+            position: absolute; right: -12px; bottom: -12px; width: 95px; height: 95px;
+            object-fit: contain; opacity: 0.07; pointer-events: none; z-index: 0;
+        }
 
-        .galeria-fotos { display: flex; gap: 15px; justify-content: flex-start; margin: 15px 0; height: 150px; }
+        /* Cabecera de la tarjeta: Categoría + Botón Editar */
+        .top-tarjeta {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 8px; position: relative; z-index: 2;
+        }
+        .badge-categoria-hist {
+            font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+            padding: 3px 10px; border-radius: 12px;
+            background: rgba(0, 210, 255, 0.12); color: #00d2ff; border: 1px solid rgba(0, 210, 255, 0.25);
+        }
+        .btn-ir-editar {
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1; border-radius: 10px; padding: 4px 9px; font-size: 0.68rem;
+            font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px;
+        }
+        .btn-ir-editar:active { transform: scale(0.92); background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+
+        .meta-recuerdo {
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+            margin-bottom: 8px; position: relative; z-index: 2;
+        }
+        .fecha-txt { font-size: 0.76rem; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.4px; }
+        .lugar-txt { font-size: 0.74rem; color: #94a3b8; font-weight: 600; }
+        
+        .mision-titulo { font-size: 0.92rem; font-weight: 600; color: #f8fafc; margin: 0 0 12px 0; line-height: 1.35; position: relative; z-index: 2; }
+
+        /* 3. ÁLBUM POLAROID INTELIGENTE CON CINTA DORADA */
+        .galeria-fotos {
+            display: flex; justify-content: center; align-items: center;
+            margin: 18px 0 14px; position: relative; z-index: 2;
+        }
         .polaroid-mini { 
-            background: #f8fafc; padding: 6px 6px 18px 6px; width: 110px; height: 140px;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.4); border-radius: 2px; cursor: pointer;
-            position: relative; transition: transform 0.2s;
+            background: #f8fafc; padding: 7px 7px 22px 7px;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.55); border-radius: 3px; cursor: pointer;
+            position: relative; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .polaroid-mini:active { transform: scale(0.95); }
-        .polaroid-mini img { width: 100%; height: 100%; object-fit: cover; border: 1px solid #cbd5e1; }
+        /* Cinta adhesiva dorada translúcida arriba de cada Polaroid */
+        .polaroid-mini::before {
+            content: ''; position: absolute; top: -7px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+            width: 42px; height: 14px; background: rgba(251, 191, 36, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .polaroid-mini img { width: 100%; height: 100%; object-fit: cover; border: 1px solid #cbd5e1; display: block; }
+        .polaroid-mini:active { transform: scale(0.95) !important; z-index: 10; }
+
+        /* Si hay 1 sola foto: más grande y protagonista */
+        .galeria-fotos.una-foto .polaroid-mini {
+            width: 175px; height: 205px; transform: rotate(-1.5deg);
+        }
+        /* Si hay 2 fotos: cruzadas estilo scrapbook */
+        .galeria-fotos.dos-fotos .polaroid-mini:nth-child(1) {
+            width: 135px; height: 168px; transform: rotate(-4deg) translateX(6px); z-index: 1;
+        }
+        .galeria-fotos.dos-fotos .polaroid-mini:nth-child(2) {
+            width: 135px; height: 168px; transform: rotate(4deg) translateX(-6px); z-index: 2;
+        }
         
-        .nota-txt { font-family: 'Dancing Script', cursive; font-size: 1.3rem; color: #00d2ff; margin: 8px 0 0 0; line-height: 1.2; white-space: pre-line; border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 10px; }
+        .nota-txt {
+            font-family: 'Dancing Script', cursive; font-size: 1.38rem; color: #fde68a;
+            margin: 10px 0 0 0; line-height: 1.25; white-space: pre-line;
+            border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 10px;
+            position: relative; z-index: 2;
+        }
 
         .skeleton { background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%); background-size: 200% 100%; animation: cargaEsqueleto 1.5s infinite linear; border: none !important; }
         @keyframes cargaEsqueleto { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-        .visor-galeria { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center; cursor: pointer; }
-        .img-visor { max-width: 95%; max-height: 85%; border-radius: 8px; border: 2px solid #fbbf24; }
-        
-        .estado-vacio { text-align: center; padding: 60px 20px; color: #64748b; font-weight: 600; font-size: 0.9rem; }
+        /* 4. VISOR POLAROID GIGANTE (<dialog>) */
+        dialog.visor-polaroid-modal {
+            border: none; background: transparent; padding: 15px; width: 92%; max-width: 380px;
+            margin: auto; outline: none; overflow: visible;
+            animation: zoomPolaroid 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        dialog.visor-polaroid-modal::backdrop {
+            background: rgba(2, 6, 23, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes zoomPolaroid { from { transform: scale(0.85) rotate(-3deg); opacity: 0; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+
+        .marco-polaroid-grande {
+            background: #f8fafc; padding: 12px 12px 24px 12px; border-radius: 6px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 30px rgba(251, 191, 36, 0.2);
+            text-align: center; position: relative;
+        }
+        .marco-polaroid-grande img {
+            width: 100%; max-height: 62vh; object-fit: contain; background: #0f172a;
+            border: 1px solid #cbd5e1; border-radius: 2px;
+        }
+        .pie-polaroid-grande { margin-top: 12px; color: #0f172a; }
+        .pie-polaroid-grande h4 { font-family: 'Dancing Script', cursive; font-size: 1.65rem; margin: 0; color: #0f172a; line-height: 1.15; }
+        .pie-polaroid-grande span { font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 1px; display: block; margin-top: 4px; }
+        .hint-cerrar { text-align: center; color: #94a3b8; font-size: 0.75rem; margin-top: 14px; letter-spacing: 1px; text-transform: uppercase; }
+
+        .estado-vacio { text-align: center; padding: 60px 20px; color: #64748b; font-weight: 600; font-size: 0.9rem; line-height: 1.5; }
     </style>
 </head>
 <body>
 
-    <header class="header-galeria">
-        <a href="muro.html" class="btn-volver">←</a>
-        <h1 class="titulo-header">Nuestra Historia</h1>
-        <div></div> 
-    </header>
+    <div class="header-sticky">
+        <header class="header-galeria">
+            <a href="muro.html" class="btn-volver">←</a>
+            <div class="bloque-titulo">
+                <h1 class="titulo-header">NUESTRA HISTORIA</h1>
+                <span class="subtitulo-contador" id="contador-historia">Cargando recuerdos...</span>
+            </div>
+            <div style="width: 42px;"></div> 
+        </header>
+
+        <nav class="barra-filtros" id="barra-filtros">
+            <button class="chip-filtro activo" data-cat="todas">✨ Todos</button>
+            <button class="chip-filtro" data-cat="distancia">✈️ Distancia</button>
+            <button class="chip-filtro" data-cat="reencuentro">🥂 Reencuentro</button>
+            <button class="chip-filtro" data-cat="casa">🏠 En Casa</button>
+            <button class="chip-filtro" data-cat="airelibre">🏕️ Aire Libre</button>
+            <button class="chip-filtro" data-cat="secreta">🔒 Secreto</button>
+        </nav>
+    </div>
 
     <main class="contenedor-timeline" id="timeline-principal">
-        <div class="hito-timeline" id="load-skeleton-1" style="opacity: 1; transform:none;">
+        <div class="hito-timeline" style="opacity: 1; transform:none;">
             <div class="burbuja-fecha"></div>
-            <div class="tarjeta-recuerdo skeleton" style="height: 180px;"></div>
+            <div class="tarjeta-recuerdo skeleton" style="height: 190px;"></div>
         </div>
     </main>
 
-    <div class="visor-galeria" id="visor-g" onclick="this.style.display='none'">
-        <img src="" class="img-visor" id="img-v">
-    </div>
+    <!-- VISOR POLAROID GIGANTE -->
+    <dialog class="visor-polaroid-modal" id="visor-polaroid" onclick="this.close()">
+        <div class="marco-polaroid-grande">
+            <img src="" id="img-v" alt="Recuerdo">
+            <div class="pie-polaroid-grande">
+                <h4 id="visor-mision">Nuestra Cita</h4>
+                <span id="visor-meta">🗓️ Fecha · 📍 Lugar</span>
+            </div>
+        </div>
+        <div class="hint-cerrar">Toca en cualquier parte para cerrar</div>
+    </dialog>
 
     <script type="module">
         import { db } from './firebase-config.js';
         import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const contenedor = document.getElementById('timeline-principal');
+        const contadorTxt = document.getElementById('contador-historia');
+        let listaRecuerdos = [];
+        let filtroActual = 'todas';
+
+        const infoCategorias = {
+            'distancia': { nombre: '✈️ A Distancia', img: 'giupi-viajero.png' },
+            'reencuentro': { nombre: '🥂 Reencuentro', img: 'giupi-elegante.png' },
+            'casa': { nombre: '🏠 En Casa', img: 'giupi-chef.png' },
+            'airelibre': { nombre: '🏕️ Aire Libre', img: 'giupi-explorador.png' },
+            'secreta': { nombre: '🔒 Nivel Secreto', img: 'giupi.png' }
+        };
+
+        function renderizarTimeline() {
+            contenedor.innerHTML = "";
+            const filtrados = filtroActual === 'todas'
+                ? listaRecuerdos
+                : listaRecuerdos.filter(r => r.categoria === filtroActual);
+
+            contadorTxt.innerText = `${filtrados.length} ${filtrados.length === 1 ? 'recuerdo inmortalizado' : 'recuerdos inmortalizados'}`;
+
+            if (filtrados.length === 0) {
+                contenedor.innerHTML = `<div class="estado-vacio">✨ Aún no hay recuerdos sellados en esta categoría.<br>¡Completen una misión juntos para verla aquí! 🤍</div>`;
+                return;
+            }
+
+            let retrasoAnimacion = 0;
+
+            filtrados.forEach((datos, idxRender) => {
+                const catInfo = infoCategorias[datos.categoria] || { nombre: '✨ Cita Especial', img: 'giupi.png' };
+                const numCita = typeof datos.citaNumero === 'number' ? ` · #${datos.citaNumero + 1}` : '';
+                const tituloMision = datos.misiones || datos.mision || 'Cita Lograda';
+                const fechaSegura = datos.fechaTexto || 'Fecha mágica';
+                const lugarSeguro = datos.lugar || 'Nuestro rincón';
+
+                let cantidadFotos = 0;
+                let htmlFotos = "";
+
+                if (datos.foto1) {
+                    cantidadFotos++;
+                    htmlFotos += `<div class="polaroid-mini" onclick="window.ampliarFoto(${idxRender}, 1)"><img src="${datos.foto1}" onerror="this.parentElement.style.display='none';"></div>`;
+                }
+                if (datos.foto2) {
+                    cantidadFotos++;
+                    htmlFotos += `<div class="polaroid-mini" onclick="window.ampliarFoto(${idxRender}, 2)"><img src="${datos.foto2}" onerror="this.parentElement.style.display='none';"></div>`;
+                }
+
+                const claseCantidad = cantidadFotos === 1 ? 'una-foto' : 'dos-fotos';
+                const bloqueFotos = cantidadFotos > 0 ? `<div class="galeria-fotos ${claseCantidad}">${htmlFotos}</div>` : "";
+                const bloqueNota = datos.nota ? `<p class="nota-txt">${datos.nota}</p>` : "";
+
+                contenedor.innerHTML += `
+                    <div class="hito-timeline" style="animation-delay: ${retrasoAnimacion}s">
+                        <div class="burbuja-fecha"></div>
+                        <div class="tarjeta-recuerdo">
+                            <img src="${catInfo.img}" class="marca-agua-giupi" alt="">
+                            <div class="top-tarjeta">
+                                <span class="badge-categoria-hist">${catInfo.nombre}${numCita}</span>
+                                <button class="btn-ir-editar" onclick="window.irARegistro(${idxRender})">✏️ Ver / Editar</button>
+                            </div>
+                            <div class="meta-recuerdo">
+                                <span class="fecha-txt">🗓️ ${fechaSegura}</span>
+                                <span class="lugar-txt">📍 ${lugarSeguro}</span>
+                            </div>
+                            <h3 class="mision-titulo">${tituloMision}</h3>
+                            ${bloqueFotos}
+                            ${bloqueNota}
+                        </div>
+                    </div>
+                `;
+                retrasoAnimacion = Math.min(retrasoAnimacion + 0.08, 0.6);
+            });
+
+            window.filtradosActuales = filtrados;
+        }
 
         async function cargarLineaTiempo() {
             try {
                 const q = query(collection(db, "recuerdos"), orderBy("fecha", "desc"));
                 const querySnapshot = await getDocs(q);
 
-                contenedor.innerHTML = "";
-
-                if (querySnapshot.empty) {
-                    contenedor.innerHTML = `<div class="estado-vacio">✨ Tu álbum está listo para ser llenado.<br>¡Añadan su primera foto juntos! 🤍</div>`;
-                    return;
-                }
-
-                let retrasoAnimacion = 0;
-
+                listaRecuerdos = [];
                 querySnapshot.forEach((doc) => {
-                    const datos = doc.data();
-                    
-                    if (datos.foto1 || datos.foto2 || datos.nota || datos.lugar) {
-                        let htmlFotos = "";
-                        
-                        if (datos.foto1) {
-                            htmlFotos += `<div class="polaroid-mini" onclick="window.ampliarFoto('${datos.foto1}')"><img src="${datos.foto1}" onerror="this.style.display='none'; this.parentElement.style.display='none';"></div>`;
-                        }
-                        if (datos.foto2) {
-                            htmlFotos += `<div class="polaroid-mini" onclick="window.ampliarFoto('${datos.foto2}')" style="transform: rotate(3deg);"><img src="${datos.foto2}" onerror="this.style.display='none'; this.parentElement.style.display='none';"></div>`;
-                        }
-
-                        contenedor.innerHTML += `
-                            <div class="hito-timeline" style="animation-delay: ${retrasoAnimacion}s">
-                                <div class="burbuja-fecha"></div>
-                                <div class="tarjeta-recuerdo">
-                                    <div class="meta-recuerdo">
-                                        <span class="fecha-txt">🗓️ ${datos.fechaTexto || 'Fecha mágica'}</span>
-                                        <span class="lugar-txt">📍 ${datos.lugar || 'En algún lugar'}</span>
-                                    </div>
-                                    <h3 class="mision-titulo">${datos.misiones || datos.mision || 'Cita Lograda'}</h3>
-                                    <div class="galeria-fotos">${htmlFotos}</div>
-                                    <p class="nota-txt">${datos.nota || ''}</p>
-                                </div>
-                            </div>
-                        `;
-                        retrasoAnimacion += 0.15; 
+                    const d = doc.data();
+                    if (d.foto1 || d.foto2 || d.nota || d.lugar || d.misiones) {
+                        listaRecuerdos.push(d);
                     }
                 });
 
-                if(contenedor.innerHTML === "") {
-                    contenedor.innerHTML = `<div class="estado-vacio">✨ Aún no hay recuerdos para mostrar aquí.</div>`;
-                }
-
+                renderizarTimeline();
             } catch (error) {
                 console.error("Error cargando galería:", error);
-                // MODIFICACIÓN: Impresión visual del error real
-                contenedor.innerHTML = `<div class="estado-vacio">❌ Error Real: <br><b style="color:#ef4444">${error.message}</b></div>`;
+                contenedor.innerHTML = `<div class="estado-vacio">❌ No se pudo cargar la historia:<br><b style="color:#ef4444">${error.message}</b></div>`;
             }
         }
 
-        window.ampliarFoto = function(url) {
+        // Eventos de los chips de filtro
+        document.querySelectorAll('.chip-filtro').forEach(btn => {
+            btn.addEventListener('click', () => {
+                try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+                document.querySelectorAll('.chip-filtro').forEach(b => b.classList.remove('activo'));
+                btn.classList.add('activo');
+                filtroActual = btn.dataset.cat;
+                renderizarTimeline();
+            });
+        });
+
+        window.ampliarFoto = function(indice, numFoto) {
+            const item = window.filtradosActuales[indice];
+            if (!item) return;
+            const url = numFoto === 2 ? item.foto2 : item.foto1;
             document.getElementById('img-v').src = url;
-            document.getElementById('visor-g').style.display = 'flex';
+            document.getElementById('visor-mision').innerText = item.misiones || item.mision || "Nuestra Cita";
+            document.getElementById('visor-meta').innerText = `🗓️ ${item.fechaTexto || 'Fecha mágica'}  ·  📍 ${item.lugar || 'Nuestro rincón'}`;
+            document.getElementById('visor-polaroid').showModal();
+        };
+
+        window.irARegistro = function(indice) {
+            const item = window.filtradosActuales[indice];
+            if (!item) return;
+            localStorage.setItem('misionActual', item.misiones || item.mision || 'Nuestro Recuerdo');
+            localStorage.setItem('misionIndex', item.citaNumero);
+            localStorage.setItem('misionCategoria', item.categoria);
+            window.location.href = 'registro.html';
         };
 
         cargarLineaTiempo();

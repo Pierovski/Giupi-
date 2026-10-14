@@ -1,7 +1,11 @@
 {
-  "name": "Giupi",
+  "id": "/giupi-app",
+  "name": "Giupi - Nuestro Universo",
   "short_name": "Giupi",
-  "start_url": "index.html",
+  "description": "Nuestro tablero de citas, recuerdos e historia juntos.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#020617",
   "theme_color": "#020617",
@@ -11,13 +15,19 @@
       "src": "giupi-icon.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "giupi-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "giupi-icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }

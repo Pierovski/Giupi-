@@ -5,58 +5,165 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Giupi - Nuestro Muro</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+        * { box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
         img { -webkit-user-drag: none; -webkit-touch-callout: none; }
         
-        body { background: #020617; min-height: 100vh; padding: 40px 0 80px; margin: 0; overflow-x: hidden; }
+        body {
+            background: radial-gradient(circle at 50% 0%, #0f172a 0%, #020617 70%);
+            min-height: 100vh; padding: 20px 0 40px; margin: 0; overflow-x: hidden; color: #f1f5f9;
+            overscroll-behavior-y: none;
+        }
 
-        #splash-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #020617; z-index: 10000; display: flex; justify-content: center; align-items: center; transition: opacity 0.8s ease; }
+        #splash-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #020617; z-index: 10000; display: flex; justify-content: center; align-items: center; transition: opacity 0.6s ease; }
         .splash-logo { color: #fbbf24; font-family: 'Cinzel', serif; font-size: 3.5rem; letter-spacing: 6px; text-shadow: 0 0 30px rgba(251, 191, 36, 0.5); animation: pulso-luz 1.5s infinite alternate; }
         @keyframes pulso-luz { 0% { transform: scale(0.95); opacity: 0.6; } 100% { transform: scale(1.05); opacity: 1; } }
-        
-        #page-transition { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000000; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
 
-        .panel-cajones { display: flex; flex-direction: column; gap: 15px; padding: 0 20px; margin-top: 15px; }
-        
-        /* BOTÓN DE SORPRESA */
-        .btn-regalo-especial {
-            background: linear-gradient(135deg, #fbbf24, #d97706); border: none; padding: 18px; border-radius: 20px;
-            color: #020617; font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;
-            box-shadow: 0 4px 20px rgba(251, 191, 36, 0.4); cursor: pointer; text-align: center;
-            animation: pulso-oro 2s infinite; text-decoration: none; display: block; margin-bottom: 10px;
+        .header-universo {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 5px 20px 18px; max-width: 500px; margin: 0 auto;
         }
-        .btn-regalo-especial:active { transform: scale(0.96); }
-        @keyframes pulso-oro { 0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.8); } 70% { box-shadow: 0 0 0 15px rgba(251, 191, 36, 0); } 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); } }
+        .marca-giupi h1 {
+            font-family: 'Cinzel', serif; font-size: 1.55rem; margin: 0; letter-spacing: 3px;
+            background: linear-gradient(90deg, #fbbf24, #fde68a); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .marca-giupi span {
+            font-size: 0.68rem; color: #94a3b8; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-top: -2px;
+        }
 
-        .cajon-premium { background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.3)); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 24px; padding: 20px 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-decoration: none; transition: transform 0.2s; }
-        .cajon-premium:active { transform: scale(0.95); background: rgba(15, 23, 42, 0.8); }
-        .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .cajon-premium h3 { font-size: 0.8rem; font-weight: 700; margin: 0; color: #f1f5f9; text-transform: uppercase; letter-spacing: 1.5px; }
+        .capsula-musical {
+            display: flex; align-items: center; gap: 6px;
+            background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 210, 255, 0.25); border-radius: 30px; padding: 5px 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+        }
+        .ecualizador { display: flex; align-items: flex-end; gap: 2px; height: 12px; margin-right: 4px; }
+        .barra-eq { width: 2.5px; background: #00d2ff; border-radius: 2px; animation: ecualizar 0.8s ease-in-out infinite alternate; }
+        .barra-eq:nth-child(1) { height: 6px; animation-delay: 0.1s; }
+        .barra-eq:nth-child(2) { height: 12px; animation-delay: 0.3s; background: #fbbf24; }
+        .barra-eq:nth-child(3) { height: 8px; animation-delay: 0.5s; }
+        .ecualizador.pausado .barra-eq { animation-play-state: paused; height: 3px !important; opacity: 0.4; }
+        @keyframes ecualizar { 0% { height: 3px; } 100% { height: 12px; } }
+
+        .btn-audio-ctrl {
+            background: rgba(255, 255, 255, 0.06); border: none; color: #f8fafc;
+            width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; cursor: pointer; transition: transform 0.15s, background 0.2s;
+        }
+        .btn-audio-ctrl:active { transform: scale(0.88); background: rgba(251, 191, 36, 0.25); }
+
+        .panel-cajones { display: flex; flex-direction: column; gap: 15px; padding: 0 20px; max-width: 500px; margin: 0 auto; }
         
-        .cajon-secreto { flex-direction: row; padding: 18px; margin-top: 5px; background: rgba(0, 0, 0, 0.6); border: 1px dashed rgba(255, 255, 255, 0.15); transition: all 0.5s ease; }
+        .ticket-dorado {
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+            border: 1.5px solid rgba(251, 191, 36, 0.65); border-radius: 22px;
+            padding: 16px 18px; display: flex; align-items: center; justify-content: space-between;
+            text-decoration: none; box-shadow: 0 8px 25px rgba(251, 191, 36, 0.18), inset 0 0 20px rgba(251, 191, 36, 0.08);
+            transition: transform 0.2s;
+        }
+        .ticket-dorado:active { transform: scale(0.97); }
+        .ticket-dorado::after {
+            content: ''; position: absolute; top: -50%; left: -60%; width: 45%; height: 200%;
+            background: linear-gradient(to right, transparent, rgba(251, 191, 36, 0.28), transparent);
+            transform: rotate(25deg); animation: destello-ticket 3.8s infinite; pointer-events: none;
+        }
+        @keyframes destello-ticket { 0% { left: -60%; } 35%, 100% { left: 130%; } }
+
+        .ticket-izq { display: flex; align-items: center; gap: 14px; z-index: 2; }
+        .icono-regalo-vip {
+            width: 46px; height: 46px; border-radius: 14px;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
+        }
+        .ticket-textos h2 { margin: 0; font-size: 0.92rem; font-weight: 800; color: #fbbf24; letter-spacing: 1px; text-transform: uppercase; }
+        .ticket-textos p { margin: 2px 0 0; font-size: 0.72rem; color: #cbd5e1; }
+        .ticket-flecha { color: #fbbf24; font-weight: 700; font-size: 1.1rem; z-index: 2; }
+
+        .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .cajon-premium {
+            position: relative; overflow: hidden;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.65), rgba(15, 23, 42, 0.4));
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07); border-top-color: rgba(255, 255, 255, 0.15);
+            border-radius: 24px; padding: 24px 12px 18px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+            text-decoration: none; transition: transform 0.2s, border-color 0.2s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        .cajon-premium:active { transform: scale(0.95); border-color: rgba(0, 210, 255, 0.4); }
+        .cajon-premium::before {
+            content: ''; position: absolute; width: 90px; height: 90px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.16) 0%, transparent 70%);
+            top: 20px; pointer-events: none;
+        }
+        .cajon-premium h3 { font-size: 0.78rem; font-weight: 700; margin: 0; color: #f8fafc; text-transform: uppercase; letter-spacing: 1.5px; z-index: 2; }
+        
+        .badge-cat {
+            position: absolute; top: 10px; right: 10px;
+            background: rgba(2, 6, 23, 0.65); border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fbbf24; font-size: 0.62rem; font-weight: 700;
+            padding: 2px 8px; border-radius: 12px; letter-spacing: 0.5px; z-index: 3;
+        }
+
+        @keyframes flotar-suave { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+        .img-cat { width: 82%; max-height: 88px; object-fit: contain; animation: flotar-suave 3.2s ease-in-out infinite; z-index: 2; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45)); }
+
+        .cajon-secreto { flex-direction: row; justify-content: flex-start; padding: 16px 20px; background: rgba(15, 23, 42, 0.5); border: 1px dashed rgba(255, 255, 255, 0.15); transition: all 0.5s ease; }
+        .cajon-secreto::before { display: none; }
         .cajon-secreto.bloqueado { filter: grayscale(100%); cursor: not-allowed; color: #64748b; }
-        .cajon-secreto.desbloqueado { background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(15, 23, 42, 0.8)); border: 1px solid rgba(139, 92, 246, 0.5); filter: grayscale(0%); cursor: pointer; }
+        .cajon-secreto.desbloqueado { background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(15, 23, 42, 0.85)); border: 1px solid rgba(139, 92, 246, 0.6); filter: grayscale(0%); cursor: pointer; box-shadow: 0 0 20px rgba(139, 92, 246, 0.25); }
         .cajon-secreto.desbloqueado h3 { color: #c4b5fd; }
         
-        .btn-random { margin-top: 10px; background: linear-gradient(135deg, rgba(251, 191, 36, 0.03), rgba(0, 210, 255, 0.03)); border: 1px dashed rgba(251, 191, 36, 0.25); border-radius: 20px; padding: 18px; text-align: center; color: #fbbf24; font-size: 0.85rem; cursor: pointer; font-weight: 600; }
-        .btn-random:active { transform: scale(0.96); }
-        
-        .contenedor-progreso { margin-top: 25px; padding: 20px; background: rgba(15, 23, 42, 0.35); border-radius: 24px; border: 1px solid rgba(255,255,255,0.04); }
+        .contenedor-progreso { padding: 18px 20px; background: rgba(15, 23, 42, 0.55); border-radius: 22px; border: 1px solid rgba(255,255,255,0.06); }
         .texto-progreso { display: flex; justify-content: space-between; margin-bottom: 12px; }
-        .label-progreso { color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; font-weight: 600; }
-        .num-progreso { color: #00d2ff; font-weight: 700; font-size: 0.9rem; }
+        .label-progreso { color: #94a3b8; font-size: 0.72rem; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; }
+        .num-progreso { color: #00d2ff; font-weight: 700; font-size: 0.88rem; }
         .barra-fondo { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.06); border-radius: 10px; position: relative; }
-        .barra-llena { height: 100%; width: 0%; background: linear-gradient(90deg, #00d2ff, #fbbf24); border-radius: 10px; transition: width 1.5s; position: relative; }
+        .barra-llena { height: 100%; width: 0%; background: linear-gradient(90deg, #00d2ff, #fbbf24); border-radius: 10px; transition: width 1.2s ease; position: relative; }
         .giupi-corredor { position: absolute; right: -15px; top: -12px; width: 32px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4)); animation: flotar-suave 2s infinite ease-in-out; }
         
-        .btn-flotante-galeria { position: fixed; bottom: 25px; right: 25px; width: 45px; height: 45px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; z-index: 1000; }
-        
-        @keyframes flotar-suave { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
-        .img-cat { width: 85%; max-height: 90px; object-fit: contain; animation: flotar-suave 3s ease-in-out infinite; }
+        .fila-gemelos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 2px; }
+        .btn-gemelo {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.5));
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px;
+            padding: 15px 12px; display: flex; align-items: center; justify-content: center; gap: 8px;
+            color: #f8fafc; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+            cursor: pointer; transition: transform 0.15s, border-color 0.2s; text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+        .btn-gemelo:active { transform: scale(0.95); }
+        .btn-gemelo.destacado-oro { border-color: rgba(251, 191, 36, 0.35); color: #fbbf24; }
+        .btn-gemelo.destacado-cian { border-color: rgba(0, 210, 255, 0.35); color: #00d2ff; }
+        .icono-gemelo { font-size: 1.15rem; }
+
+        /* MODAL <dialog> PARA REVIVIR RECUERDO */
+        dialog.modal-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1.5px solid rgba(251, 191, 36, 0.45); border-radius: 26px;
+            padding: 22px; width: 90%; max-width: 380px; max-height: 88vh; overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.85), 0 0 25px rgba(251, 191, 36, 0.15);
+            text-align: center; color: #f8fafc; margin: auto; outline: none;
+        }
+        dialog.modal-card::backdrop {
+            background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        }
+        .modal-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: #fbbf24; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; }
+        .modal-titulo { font-size: 1rem; color: #f8fafc; margin: 0 0 15px; line-height: 1.35; }
+        .modal-fotos { display: flex; justify-content: center; gap: 12px; margin: 15px 0; }
+        .modal-polaroid { background: #f8fafc; padding: 6px 6px 18px 6px; width: 130px; height: 160px; border-radius: 3px; box-shadow: 0 8px 20px rgba(0,0,0,0.5); transform: rotate(-2deg); }
+        .modal-polaroid:nth-child(2) { transform: rotate(3deg); }
+        .modal-polaroid img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-nota { font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #fde68a; margin: 12px 0; line-height: 1.25; white-space: pre-line; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 12px; }
+        .modal-acciones { display: flex; gap: 10px; margin-top: 18px; }
+        .btn-modal { flex: 1; padding: 12px; border-radius: 14px; border: none; font-weight: 700; font-size: 0.8rem; cursor: pointer; text-transform: uppercase; }
+        .btn-modal-otro { background: linear-gradient(135deg, #fbbf24, #d97706); color: #020617; }
+        .btn-modal-cerrar { background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.1); }
     </style>
 </head>
 <body>
@@ -64,29 +171,69 @@
     <div id="splash-screen">
         <h1 class="splash-logo">GIUPI</h1>
     </div>
-    <div id="page-transition"></div>
+
+    <header class="header-universo">
+        <div class="marca-giupi">
+            <h1>GIUPI</h1>
+            <span>Nuestro Universo</span>
+        </div>
+
+        <div class="capsula-musical">
+            <div class="ecualizador" id="eq-visual">
+                <div class="barra-eq"></div>
+                <div class="barra-eq"></div>
+                <div class="barra-eq"></div>
+            </div>
+            <button class="btn-audio-ctrl" id="btn-toggle-musica" title="Pausar / Reproducir">⏯️</button>
+            <button class="btn-audio-ctrl" id="btn-next-musica" title="Siguiente canción">⏭️</button>
+        </div>
+    </header>
 
     <main class="panel-cajones">
         
-        <!-- BOTÓN DE SORPRESA DIRECTO -->
-<a href="sorpresa.html" class="btn-regalo-especial" onclick="try{if(window.parent && window.parent.musica) window.parent.musica.pause(); if(window.top && window.top.musica) window.top.musica.pause();}catch(e){}">🎁 ABRIR REGALO</a>
-
+        <a href="sorpresa.html" class="ticket-dorado" onclick="try{if(window.parent && window.parent.musica) window.parent.musica.pause();}catch(e){}">
+            <div class="ticket-izq">
+                <div class="icono-regalo-vip">🎁</div>
+                <div class="ticket-textos">
+                    <h2>Sorpresa Especial</h2>
+                    <p>Toca para descubrir tu regalo</p>
+                </div>
+            </div>
+            <span class="ticket-flecha">→</span>
+        </a>
 
         <div class="grid-2x2">
-            <a href="categoria.html?cat=distancia" class="cajon-premium"><img src="giupi-viajero.png" alt="Distancia" class="img-cat"><h3>A DISTANCIA</h3></a>
-            <a href="categoria.html?cat=reencuentro" class="cajon-premium"><img src="giupi-elegante.png" alt="Reencuentro" class="img-cat"><h3>REENCUENTRO</h3></a>
-            <a href="categoria.html?cat=casa" class="cajon-premium"><img src="giupi-chef.png" alt="En Casa" class="img-cat"><h3>EN CASA</h3></a>
-            <a href="categoria.html?cat=airelibre" class="cajon-premium"><img src="giupi-explorador.png" alt="Aire Libre" class="img-cat"><h3>AIRE LIBRE</h3></a>
+            <a href="categoria.html?cat=distancia" class="cajon-premium">
+                <span class="badge-cat" id="badge-distancia">0/25</span>
+                <img src="giupi-viajero.png" alt="Distancia" class="img-cat">
+                <h3>A DISTANCIA</h3>
+            </a>
+            <a href="categoria.html?cat=reencuentro" class="cajon-premium">
+                <span class="badge-cat" id="badge-reencuentro">0/25</span>
+                <img src="giupi-elegante.png" alt="Reencuentro" class="img-cat">
+                <h3>REENCUENTRO</h3>
+            </a>
+            <a href="categoria.html?cat=casa" class="cajon-premium">
+                <span class="badge-cat" id="badge-casa">0/25</span>
+                <img src="giupi-chef.png" alt="En Casa" class="img-cat">
+                <h3>EN CASA</h3>
+            </a>
+            <a href="categoria.html?cat=airelibre" class="cajon-premium">
+                <span class="badge-cat" id="badge-airelibre">0/25</span>
+                <img src="giupi-explorador.png" alt="Aire Libre" class="img-cat">
+                <h3>AIRE LIBRE</h3>
+            </a>
         </div>
 
         <a href="#" id="cajon-secreto" class="cajon-premium cajon-secreto bloqueado">
-            <div class="candado-icono" id="icono-secreto">🔒</div>
-            <h3 id="texto-secreto" style="margin-left: 15px;">NIVEL SECRETO<br><span style="font-size: 0.6rem; opacity: 0.7;">Desbloqueo a los 50 recuerdos</span></h3>
+            <span class="badge-cat" id="badge-secreta">🔒 50</span>
+            <div class="candado-icono" id="icono-secreto" style="font-size: 1.4rem;">🔒</div>
+            <h3 id="texto-secreto" style="margin-left: 12px; text-align: left;">NIVEL SECRETO<br><span style="font-size: 0.62rem; opacity: 0.75; font-weight: 500;" id="subtexto-secreto">Desbloqueo a los 50 recuerdos</span></h3>
         </a>
 
         <div class="contenedor-progreso">
             <div class="texto-progreso">
-                <span class="label-progreso">Nuestra Historia</span>
+                <span class="label-progreso">Progreso Total</span>
                 <span class="num-progreso" id="contador-progreso">0 / 100</span>
             </div>
             <div class="barra-fondo">
@@ -94,34 +241,209 @@
             </div>
         </div>
 
-        <div class="btn-random" id="btn-revivir">✨ REVIVIR UN INSTANTE ALEATORIO</div>
+        <div class="fila-gemelos">
+            <div class="btn-gemelo destacado-oro" id="btn-revivir">
+                <span class="icono-gemelo">🎲</span>
+                <span>Revivir</span>
+            </div>
+            <a href="galeria.html" class="btn-gemelo destacado-cian">
+                <span class="icono-gemelo">📸</span>
+                <span>Historia</span>
+            </a>
+        </div>
     </main>
 
-    <div class="btn-flotante-galeria" onclick="window.location.href='galeria.html'">📸</div>
+    <!-- MODAL <dialog> PARA REVIVIR RECUERDO -->
+    <dialog class="modal-card" id="modal-recuerdo" onclick="if(event.target === this) this.close()">
+        <div class="modal-meta" id="m-meta-box">
+            <span id="m-fecha">🗓️ Fecha</span>
+            <span id="m-lugar">📍 Lugar</span>
+        </div>
+        <h3 class="modal-titulo" id="m-mision">Misión</h3>
+        <div class="modal-fotos" id="m-fotos"></div>
+        <p class="modal-nota" id="m-nota"></p>
+        <div class="modal-acciones">
+            <button class="btn-modal btn-modal-cerrar" onclick="document.getElementById('modal-recuerdo').close()">Cerrar</button>
+            <button class="btn-modal btn-modal-otro" id="btn-otro-recuerdo">🎲 Otro instante</button>
+        </div>
+    </dialog>
 
-    <script>
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const splash = document.getElementById('splash-screen');
-                splash.style.opacity = '0';
-                setTimeout(() => splash.remove(), 800);
-            }, 1000);
+    <script type="module">
+        import { db } from './firebase-config.js';
+        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        function vibrar(ms = 15) {
+            try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+        }
+
+        const splash = document.getElementById('splash-screen');
+        if (sessionStorage.getItem('splashVisto')) {
+            splash.style.display = 'none';
+        } else {
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    splash.style.opacity = '0';
+                    sessionStorage.setItem('splashVisto', 'true');
+                    setTimeout(() => splash.remove(), 600);
+                }, 800);
+            });
+        }
+
+        const btnMusica = document.getElementById('btn-toggle-musica');
+        const btnNext = document.getElementById('btn-next-musica');
+        const eqVisual = document.getElementById('eq-visual');
+
+        function sincronizarEstadoAudio() {
+            try {
+                const audioPadre = window.parent && window.parent.musica;
+                if (audioPadre && audioPadre.paused) {
+                    eqVisual.classList.add('pausado');
+                    btnMusica.innerText = "▶️";
+                } else {
+                    eqVisual.classList.remove('pausado');
+                    btnMusica.innerText = "⏸️";
+                }
+            } catch (e) {}
+        }
+        sincronizarEstadoAudio();
+
+        btnMusica.addEventListener('click', () => {
+            vibrar(15);
+            try {
+                const audioPadre = window.parent && window.parent.musica;
+                if (!audioPadre) return;
+                if (audioPadre.paused) {
+                    window.parent.activarMusica();
+                } else {
+                    audioPadre.pause();
+                }
+                sincronizarEstadoAudio();
+            } catch (e) {}
         });
 
-        let misionesCompletadas = [];
+        btnNext.addEventListener('click', () => {
+            vibrar(20);
+            try {
+                if (window.parent && window.parent.siguienteCancion) {
+                    window.parent.siguienteCancion();
+                    sincronizarEstadoAudio();
+                }
+            } catch (e) {}
+        });
+
         const categorias = ['distancia', 'reencuentro', 'casa', 'airelibre', 'secreta'];
-        let totalCompletadas = 0;
+        let todosLosRecuerdos = [];
 
-        categorias.forEach(cat => {
-            const volteadas = JSON.parse(localStorage.getItem('misiones_' + cat)) || [];
-            totalCompletadas += volteadas.length;
-        });
+        function actualizarUIProgreso(mapaCantidades) {
+            let total = 0;
+            categorias.forEach(cat => {
+                const cant = mapaCantidades[cat] || 0;
+                total += cant;
+                const badge = document.getElementById('badge-' + cat);
+                if (badge && cat !== 'secreta') {
+                    badge.innerText = `${cant}/25`;
+                }
+            });
 
-        setTimeout(() => {
-            const porcentaje = Math.min((totalCompletadas / 100) * 100, 100);
+            const porcentaje = Math.min((total / 100) * 100, 100);
             document.getElementById('barra-progreso').style.width = porcentaje + '%';
-            document.getElementById('contador-progreso').innerText = totalCompletadas + " / 100";
-        }, 300);
+            document.getElementById('contador-progreso').innerText = `${total} / 100`;
+
+            const cajonSecreto = document.getElementById('cajon-secreto');
+            const badgeSecreta = document.getElementById('badge-secreta');
+            if (total >= 50) {
+                cajonSecreto.classList.remove('bloqueado');
+                cajonSecreto.classList.add('desbloqueado');
+                cajonSecreto.href = 'categoria.html?cat=secreta';
+                document.getElementById('icono-secreto').innerText = '🔓';
+                document.getElementById('subtexto-secreto').innerText = '¡Nivel desbloqueado! Toca para entrar';
+                if (badgeSecreta) badgeSecreta.innerText = `${mapaCantidades['secreta'] || 0}/25`;
+            } else {
+                if (badgeSecreta) badgeSecreta.innerText = `${total}/50`;
+            }
+        }
+
+        const conteoLocal = {};
+        categorias.forEach(cat => {
+            const selladas = JSON.parse(localStorage.getItem('misiones_' + cat)) || [];
+            conteoLocal[cat] = selladas.length;
+        });
+        setTimeout(() => actualizarUIProgreso(conteoLocal), 150);
+
+        async function sincronizarMuro() {
+            try {
+                const snap = await getDocs(collection(db, "recuerdos"));
+                const mapaCategorias = { distancia: [], reencuentro: [], casa: [], airelibre: [], secreta: [] };
+                todosLosRecuerdos = [];
+
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    todosLosRecuerdos.push(d);
+                    if (d.categoria && typeof d.citaNumero === 'number' && mapaCategorias[d.categoria]) {
+                        if (!mapaCategorias[d.categoria].includes(d.citaNumero)) {
+                            mapaCategorias[d.categoria].push(d.citaNumero);
+                        }
+                    }
+                });
+
+                const conteoReal = {};
+                categorias.forEach(cat => {
+                    localStorage.setItem('misiones_' + cat, JSON.stringify(mapaCategorias[cat]));
+                    conteoReal[cat] = mapaCategorias[cat].length;
+                });
+
+                actualizarUIProgreso(conteoReal);
+            } catch (e) {
+                console.error("Error sincronizando muro:", e);
+            }
+        }
+        sincronizarMuro();
+
+        const modalRecuerdo = document.getElementById('modal-recuerdo');
+
+        function mostrarRecuerdoAleatorio() {
+            vibrar(20);
+            const btnOtro = document.getElementById('btn-otro-recuerdo');
+            const metaBox = document.getElementById('m-meta-box');
+            const contFotos = document.getElementById('m-fotos');
+            const notaEl = document.getElementById('m-nota');
+
+            if (todosLosRecuerdos.length === 0) {
+                metaBox.style.display = 'none';
+                contFotos.style.display = 'none';
+                btnOtro.style.display = 'none';
+                document.getElementById('m-mision').innerText = "✨ Álbum por estrenar";
+                notaEl.innerText = "¡Completen y sellen su primera cita juntos para poder revivirla al azar aquí!";
+                notaEl.style.display = 'block';
+                if (!modalRecuerdo.open) modalRecuerdo.showModal();
+                return;
+            }
+
+            metaBox.style.display = 'flex';
+            btnOtro.style.display = 'block';
+
+            const azar = todosLosRecuerdos[Math.floor(Math.random() * todosLosRecuerdos.length)];
+            document.getElementById('m-fecha').innerText = "🗓️ " + (azar.fechaTexto || "Fecha especial");
+            document.getElementById('m-lugar').innerText = "📍 " + (azar.lugar || "Nuestro rincón");
+            document.getElementById('m-mision').innerText = azar.misiones || azar.mision || "Cita lograda";
+            notaEl.innerText = azar.nota || "";
+            notaEl.style.display = azar.nota ? 'block' : 'none';
+
+            contFotos.innerHTML = "";
+            if (azar.foto1) {
+                contFotos.innerHTML += `<div class="modal-polaroid"><img src="${azar.foto1}"></div>`;
+            }
+            if (azar.foto2) {
+                contFotos.innerHTML += `<div class="modal-polaroid"><img src="${azar.foto2}"></div>`;
+            }
+            contFotos.style.display = (azar.foto1 || azar.foto2) ? 'flex' : 'none';
+
+            if (!modalRecuerdo.open) modalRecuerdo.showModal();
+            confetti({ particleCount: 25, spread: 60, origin: { y: 0.7 } });
+        }
+
+        document.getElementById('btn-revivir').addEventListener('click', mostrarRecuerdoAleatorio);
+        document.getElementById('btn-otro-recuerdo').addEventListener('click', mostrarRecuerdoAleatorio);
     </script>
 </body>
 </html>

@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Giupi - Bienvenido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Estilo para las partículas de corazones */
+        /* Partículas de explosión de corazones al desbloquear */
         .corazon-particula {
             position: fixed;
             pointer-events: none;
@@ -16,17 +17,11 @@
         }
 
         @keyframes volar-particula {
-            0% {
-                transform: translate(0, 0) scale(1) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translate(var(--x), var(--y)) scale(0) rotate(var(--r));
-                opacity: 0;
-            }
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0) rotate(var(--r)); opacity: 0; }
         }
 
-        /* Estilo para las flores amarillas temporales */
+        /* Flores amarillas (21 y 22 de septiembre) */
         .flor-amarilla {
             position: fixed;
             top: -50px;
@@ -38,14 +33,8 @@
         }
 
         @keyframes caer-flor {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(0.8);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(110vh) rotate(360deg) scale(1.2);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg) scale(1.2); opacity: 0; }
         }
     </style>
     
@@ -54,7 +43,6 @@
     <link rel="apple-touch-icon" href="giupi-icon.png">
 
     <script>
-        // Registrar el Service Worker para permitir la instalación
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('sw.js').then(reg => {
@@ -69,15 +57,25 @@
 <body style="margin: 0; overflow: hidden; background: #020617;">
     
     <div id="pantalla-login" class="pantalla-ingreso">
+        <!-- Contenedor de polvo estelar de fondo -->
+        <div id="polvo-estelar" class="contenedor-estrellas"></div>
+
         <main class="contenedor-splash">
-            <img src="giupi.png" alt="Giupi" class="mascota-giupi" id="mascota">
+            <div class="envoltorio-mascota" id="envoltorio-mascota">
+                <div class="anillo-energia" id="anillo-energia"></div>
+                <img src="giupi.png" alt="Giupi" class="mascota-giupi" id="mascota">
+            </div>
 
             <div class="contenedor-pin oculto" id="caja-pin">
                 <h2 class="titulo-giupi">GIUPI</h2>
                 <p class="subtitulo-giupi">Nuestras citas de amor</p>
                 
-                <div class="pin-display">
-                    <input type="password" id="pin-input" maxlength="4" placeholder="••••" readonly>
+                <!-- 4 Gemas de Luz en lugar del input tradicional -->
+                <div class="pin-gemas" id="pin-gemas">
+                    <div class="gema-pin"></div>
+                    <div class="gema-pin"></div>
+                    <div class="gema-pin"></div>
+                    <div class="gema-pin"></div>
                 </div>
                 
                 <div class="teclado-numerico" id="teclado">
@@ -90,7 +88,7 @@
                     <button class="btn-num">7</button>
                     <button class="btn-num">8</button>
                     <button class="btn-num">9</button>
-                    <button class="btn-borrar">⌫</button>
+                    <button class="btn-borrar" aria-label="Borrar">⌫</button>
                     <button class="btn-num">0</button>
                     <button class="btn-ok">OK</button>
                 </div>
@@ -102,54 +100,108 @@
 
     <script>
         const mascota = document.getElementById('mascota');
+        const envoltorioMascota = document.getElementById('envoltorio-mascota');
+        const anilloEnergia = document.getElementById('anillo-energia');
         const cajaPin = document.getElementById('caja-pin');
-        const pinInput = document.getElementById('pin-input');
+        const contenedorGemas = document.getElementById('pin-gemas');
+        const gemas = document.querySelectorAll('.gema-pin');
         const pantallaLogin = document.getElementById('pantalla-login');
         const marcoApp = document.getElementById('marco-app');
         const teclado = document.getElementById('teclado');
         
-        // --- MOTOR DE AUDIO ALEATORIO ---
+        // --- VIBRACIÓN HÁPTICA ---
+        function vibrar(patron) {
+            try {
+                if (navigator.vibrate) navigator.vibrate(patron);
+            } catch (e) {}
+        }
+
+        // --- POLVO ESTELAR DE FONDO ---
+        function iniciarPolvoEstelar() {
+            const contenedor = document.getElementById('polvo-estelar');
+            const totalParticulas = 22;
+            for (let i = 0; i < totalParticulas; i++) {
+                const p = document.createElement('span');
+                p.className = 'particula-estelar';
+                const size = Math.random() * 4 + 2;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = Math.random() * 100 + 'vh';
+                p.style.background = i % 2 === 0 ? '#fbbf24' : '#00d2ff';
+                p.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                p.style.animationDelay = (Math.random() * 5) + 's';
+                contenedor.appendChild(p);
+            }
+        }
+        iniciarPolvoEstelar();
+
+        // --- MOTOR DE AUDIO ALEATORIO CON SALTO DE PISTA ---
         const playlist = ["musica-1.mp3", "musica-2.mp3", "musica-3.mp3", "musica-4.mp3", "musica-5.mp3"];
         const musica = new Audio();
-        
-        // EXPOSICIÓN GLOBAL PARA QUE EL IFRAME PUEDA PAUSARLA
-        window.musica = musica;
-        
-        // Hacer que cuando termine una canción, siga otra al azar
-        musica.addEventListener('ended', () => {
-            const indiceAleatorio = Math.floor(Math.random() * playlist.length);
-            musica.src = playlist[indiceAleatorio];
-            musica.play().catch(e => console.log("Esperando..."));
-        });
-
-        let pinActual = "";
-        const PIN_CORRECTO = "2925";
+        let indiceActual = -1;
         let musicaIniciada = false;
 
-        setTimeout(() => {
-            mascota.classList.add('mascota-arriba');
-            cajaPin.classList.remove('oculto');
-            cajaPin.classList.add('mostrar-fade');
-        }, 800);
+        window.musica = musica;
 
-        // EXPOSICIÓN GLOBAL PARA QUE EL IFRAME PUEDA REACTIVARLA
+        function elegirSiguienteIndice() {
+            if (playlist.length <= 1) return 0;
+            let nuevo;
+            do {
+                nuevo = Math.floor(Math.random() * playlist.length);
+            } while (nuevo === indiceActual);
+            indiceActual = nuevo;
+            return indiceActual;
+        }
+
         window.activarMusica = function() {
             if (!musicaIniciada) {
-                const indiceAleatorio = Math.floor(Math.random() * playlist.length);
-                musica.src = playlist[indiceAleatorio];
-                musica.play().catch(e => console.log("Esperando..."));
+                musica.src = playlist[elegirSiguienteIndice()];
+                musica.play().catch(() => {});
                 musicaIniciada = true;
             } else {
-                musica.play().catch(e => console.log("Esperando..."));
+                musica.play().catch(() => {});
             }
         };
 
+        window.siguienteCancion = function() {
+            musica.src = playlist[elegirSiguienteIndice()];
+            musicaIniciada = true;
+            musica.play().catch(() => {});
+        };
+
+        musica.addEventListener('ended', () => {
+            window.siguienteCancion();
+        });
+
+        // --- LÓGICA DEL PIN Y GEMAS ---
+        let pinActual = "";
+        const PIN_CORRECTO = "2925";
+
+        setTimeout(() => {
+            envoltorioMascota.classList.add('mascota-arriba');
+            cajaPin.classList.remove('oculto');
+            cajaPin.classList.add('mostrar-fade');
+        }, 750);
+
+        function actualizarGemas(estado = 'normal') {
+            gemas.forEach((gema, idx) => {
+                gema.classList.remove('activa', 'exito', 'error');
+                if (idx < pinActual.length) {
+                    gema.classList.add('activa');
+                }
+                if (estado === 'exito') gema.classList.add('exito');
+                if (estado === 'error') gema.classList.add('error');
+            });
+        }
+
         document.querySelectorAll('.btn-num').forEach(boton => {
             boton.addEventListener('click', (e) => {
+                vibrar(15);
                 window.activarMusica();
                 if (pinActual.length < 4) {
                     pinActual += boton.innerText;
-                    pinInput.value = pinActual;
+                    actualizarGemas();
                 }
                 if (pinActual.length === 4) validarPin(e);
             });
@@ -159,7 +211,7 @@
             const colores = ['#00d2ff', '#fbbf24', '#ffffff']; 
             const cantidad = 40;
             const centroX = window.innerWidth / 2;
-            const centroY = window.innerHeight * 0.7; 
+            const centroY = window.innerHeight * 0.55; 
 
             for (let i = 0; i < cantidad; i++) {
                 const corazon = document.createElement('div');
@@ -188,15 +240,18 @@
             }
         }
 
-        function validarPin(evento) {
+        function validarPin() {
             if (pinActual === PIN_CORRECTO) {
-                pinInput.style.color = "#fbbf24";
+                vibrar([30, 50, 80]);
+                actualizarGemas('exito');
+                anilloEnergia.classList.add('anillo-dorado');
                 
                 const sonidoGiupi = new Audio('giupi.mp3');
-                sonidoGiupi.play();
+                sonidoGiupi.play().catch(() => {});
+
                 teclado.style.transition = "opacity 0.5s ease, transform 0.5s ease";
                 teclado.style.opacity = "0";
-                teclado.style.transform = "scale(0.8)";
+                teclado.style.transform = "scale(0.85)";
                 
                 crearExplosionCorazones();
 
@@ -210,51 +265,48 @@
                     }, 800);
                 }, 600);
             } else {
-                pinInput.classList.add('vibrar');
+                vibrar([45, 60, 45]);
+                actualizarGemas('error');
+                contenedorGemas.classList.add('vibrar');
                 setTimeout(() => {
                     pinActual = "";
-                    pinInput.value = "";
-                    pinInput.style.color = "#00d2ff";
-                    pinInput.classList.remove('vibrar');
+                    actualizarGemas();
+                    contenedorGemas.classList.remove('vibrar');
                 }, 600);
             }
         }
 
         document.querySelector('.btn-borrar').addEventListener('click', () => {
+            vibrar(12);
             pinActual = pinActual.slice(0, -1);
-            pinInput.value = pinActual;
+            actualizarGemas();
         });
 
-        document.querySelector('.btn-ok').addEventListener('click', (e) => {
-            if(pinActual.length === 4) validarPin(e);
+        document.querySelector('.btn-ok').addEventListener('click', () => {
+            vibrar(15);
+            if(pinActual.length === 4) validarPin();
         });
 
-        // --- EFECTO FLORES AMARILLAS (SOLO 21 Y 22 DE SEPTIEMBRE) ---
+        // --- EFECTO FLORES AMARILLAS (21 Y 22 DE SEPTIEMBRE) ---
         function iniciarFloresAmarillas() {
             const hoy = new Date();
-            const mes = hoy.getMonth(); // 8 es Septiembre en JS (0-indexado)
+            const mes = hoy.getMonth();
             const dia = hoy.getDate();
 
-            // Evalúa si es hoy o mañana (21 o 22 de septiembre)
             if (mes === 8 && (dia === 21 || dia === 22)) {
                 setInterval(() => {
                     const flor = document.createElement('div');
                     flor.className = 'flor-amarilla';
                     flor.innerHTML = Math.random() > 0.5 ? '🌻' : '🌼';
-                    
                     flor.style.left = Math.random() * 100 + 'vw';
                     flor.style.fontSize = (Math.random() * 20 + 15) + 'px';
-                    const duracion = Math.random() * 4 + 3; // 3 a 7 segundos de caída
+                    const duracion = Math.random() * 4 + 3;
                     flor.style.animationDuration = duracion + 's';
-                    
                     document.body.appendChild(flor);
-                    
-                    // Limpiar DOM después de la animación para no consumir memoria
                     setTimeout(() => flor.remove(), duracion * 1000);
-                }, 450); // Aparece una flor nueva cada 450ms
+                }, 450);
             }
         }
-        
         window.addEventListener('load', iniciarFloresAmarillas);
     </script>
 </body>
