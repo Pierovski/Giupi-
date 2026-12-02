@@ -14,7 +14,7 @@
         
         body {
             background: radial-gradient(circle at 50% 0%, #0f172a 0%, #020617 70%);
-            min-height: 100vh; padding: 20px 0 40px; margin: 0; overflow-x: hidden; color: #f1f5f9;
+            min-height: 100vh; padding: 24px 0 40px; margin: 0; overflow-x: hidden; color: #f1f5f9;
             overscroll-behavior-y: none;
         }
 
@@ -64,6 +64,11 @@
             padding: 16px 18px; display: flex; align-items: center; justify-content: space-between;
             text-decoration: none; box-shadow: 0 8px 25px rgba(251, 191, 36, 0.18), inset 0 0 20px rgba(251, 191, 36, 0.08);
             transition: transform 0.2s;
+        }
+        .ticket-dorado.modo-viaje {
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.88), rgba(15, 23, 42, 0.95));
+            border-color: #fbbf24;
+            box-shadow: 0 8px 28px rgba(220, 38, 38, 0.35), 0 0 18px rgba(251, 191, 36, 0.28);
         }
         .ticket-dorado:active { transform: scale(0.97); }
         .ticket-dorado::after {
@@ -142,7 +147,6 @@
         .btn-gemelo.destacado-cian { border-color: rgba(0, 210, 255, 0.35); color: #00d2ff; }
         .icono-gemelo { font-size: 1.15rem; }
 
-        /* MODAL <dialog> PARA REVIVIR RECUERDO */
         dialog.modal-card {
             background: linear-gradient(145deg, #1e293b, #0f172a);
             border: 1.5px solid rgba(251, 191, 36, 0.45); border-radius: 26px;
@@ -175,7 +179,7 @@
     <header class="header-universo">
         <div class="marca-giupi">
             <h1>GIUPI</h1>
-            <span>Nuestro Universo</span>
+            <span id="subtitulo-universo">Nuestro Universo</span>
         </div>
 
         <div class="capsula-musical">
@@ -191,12 +195,12 @@
 
     <main class="panel-cajones">
         
-        <a href="sorpresa.html" class="ticket-dorado" onclick="try{if(window.parent && window.parent.musica) window.parent.musica.pause();}catch(e){}">
+        <a href="sorpresa.html" id="ticket-sorpresa" class="ticket-dorado" onclick="try{if(window.parent && window.parent.musica) window.parent.musica.pause();}catch(e){}">
             <div class="ticket-izq">
-                <div class="icono-regalo-vip">🎁</div>
+                <div class="icono-regalo-vip" id="ticket-icono">🎁</div>
                 <div class="ticket-textos">
-                    <h2>Sorpresa Especial</h2>
-                    <p>Toca para descubrir tu regalo</p>
+                    <h2 id="ticket-titulo">Sorpresa Especial</h2>
+                    <p id="ticket-subtitulo">Toca para descubrir tu regalo</p>
                 </div>
             </div>
             <span class="ticket-flecha">→</span>
@@ -253,7 +257,6 @@
         </div>
     </main>
 
-    <!-- MODAL <dialog> PARA REVIVIR RECUERDO -->
     <dialog class="modal-card" id="modal-recuerdo" onclick="if(event.target === this) this.close()">
         <div class="modal-meta" id="m-meta-box">
             <span id="m-fecha">🗓️ Fecha</span>
@@ -271,6 +274,25 @@
     <script type="module">
         import { db } from './firebase-config.js';
         import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // --- ACTIVACIÓN AUTOMÁTICA DEL MODO VIAJE A CUSCO (3 DIC 2026 00:00) ---
+        const FECHA_VIAJE = new Date(2026, 11, 3, 0, 0, 0);
+        const urlParams = new URLSearchParams(window.location.search);
+        const esPreview = urlParams.get('preview') === 'viaje';
+        const esDiaDelViaje = new Date() >= FECHA_VIAJE || esPreview;
+
+        if (new Date().getMonth() === 11) {
+            document.getElementById('subtitulo-universo').innerText = "🎄 Edición Navidad";
+        }
+
+        if (esDiaDelViaje) {
+            const ticket = document.getElementById('ticket-sorpresa');
+            ticket.classList.add('modo-viaje');
+            if (esPreview) ticket.href = 'sorpresa.html?preview=viaje';
+            document.getElementById('ticket-icono').innerText = '✈️';
+            document.getElementById('ticket-titulo').innerText = '¡LLEGÓ EL DÍA! 🏔️';
+            document.getElementById('ticket-subtitulo').innerText = 'Hoy nos vamos a Cusco, toca aquí ✨';
+        }
 
         function vibrar(ms = 15) {
             try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
@@ -439,11 +461,12 @@
             contFotos.style.display = (azar.foto1 || azar.foto2) ? 'flex' : 'none';
 
             if (!modalRecuerdo.open) modalRecuerdo.showModal();
-            confetti({ particleCount: 25, spread: 60, origin: { y: 0.7 } });
+            confetti({ particleCount: 25, spread: 60, origin: { y: 0.7 }, colors: ['#fbbf24', '#ef4444', '#10b981', '#ffffff'] });
         }
 
         document.getElementById('btn-revivir').addEventListener('click', mostrarRecuerdoAleatorio);
         document.getElementById('btn-otro-recuerdo').addEventListener('click', mostrarRecuerdoAleatorio);
     </script>
+    <script src="navidad.js" defer></script>
 </body>
 </html>

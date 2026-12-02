@@ -10,11 +10,10 @@
         * { box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { margin: 0; background: #020617; color: #f8fafc; overflow: hidden; height: 100vh; touch-action: manipulation; }
 
-        /* Protector de Fuentes y Pantalla Inicial */
         #pantalla-desbloqueo { z-index: 100; opacity: 1; pointer-events: auto; transition: opacity 0.8s ease; background: #020617; }
         .btn-abrir-regalo {
             background: linear-gradient(135deg, #fbbf24, #d97706); border: none; padding: 20px 45px; border-radius: 40px; 
-            color: #020617; font-weight: 700; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; 
+            color: #020617; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 2px; 
             box-shadow: 0 4px 20px rgba(251, 191, 36, 0.4); cursor: pointer; animation: pulso-oro 2s infinite;
             display: none;
         }
@@ -24,7 +23,6 @@
         @keyframes pulso-oro { 0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.8); } 70% { box-shadow: 0 0 0 15px rgba(251, 191, 36, 0); } 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); } }
         @keyframes pulse { from { opacity: 0.5; } to { opacity: 1; } }
 
-        /* Estilos base de pantallas */
         .pantalla {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -35,10 +33,9 @@
         }
         .pantalla.activa { opacity: 1; pointer-events: auto; filter: blur(0px) scale(1); transform: scale(1); }
 
-        /* Textos y Brillos */
-        .titulo-feliz { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #fbbf24; margin: 0 0 20px 0; line-height: 1.1; animation: latido-bpm 4s infinite ease-in-out; }
-        .texto-mensaje { font-size: 1.15rem; line-height: 1.6; color: #f8fafc; font-weight: 500; max-width: 450px; margin: 0 0 15px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
-        .texto-dorado { color: #00d2ff; font-weight: 700; font-size: 1.4rem; letter-spacing: 1px; }
+        .titulo-feliz { font-family: 'Dancing Script', cursive; font-size: 3.3rem; color: #fbbf24; margin: 0 0 20px 0; line-height: 1.1; animation: latido-bpm 4s infinite ease-in-out; }
+        .texto-mensaje { font-size: 1.12rem; line-height: 1.6; color: #f8fafc; font-weight: 500; max-width: 450px; margin: 0 0 15px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+        .texto-dorado { color: #00d2ff; font-weight: 700; font-size: 1.35rem; letter-spacing: 1px; }
 
         .destello {
             background: linear-gradient(90deg, #fbbf24 0%, #ffffff 50%, #fbbf24 100%);
@@ -48,7 +45,6 @@
         @keyframes brillo-texto { to { background-position: 200% center; } }
         @keyframes latido-bpm { 0%, 100% { text-shadow: 0 0 15px rgba(251, 191, 36, 0.4); } 50% { text-shadow: 0 0 30px rgba(251, 191, 36, 0.8); } }
 
-        /* Efecto Unboxing para Boletos */
         .caja-documento { margin-top: 20px; position: relative; }
         .img-documento {
             width: 90%; max-width: 350px; border-radius: 12px; border: 2px solid rgba(251, 191, 36, 0.3);
@@ -59,7 +55,6 @@
         }
         .pantalla.activa .img-documento { transform: translateY(0); opacity: 1; pointer-events: auto; transition-delay: 0.5s; }
 
-        /* Contenedor de Videos Cinemático */
         #visor-videos { z-index: 5; background: #000; padding: 0; }
         .letterbox { position: absolute; width: 100%; height: 12vh; background: #000; z-index: 10; transition: transform 1s ease; }
         .letterbox.top { top: 0; transform: translateY(-100%); }
@@ -69,7 +64,6 @@
         #contenedor-video-dinamico { width: 100%; height: 100%; }
         video { width: 100%; height: 100%; object-fit: contain; }
 
-        /* Interfaz de Pausa y Botones Finales */
         #indicador-pausa { position: fixed; top: 30px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.6); padding: 8px 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.8rem; letter-spacing: 2px; z-index: 9999; opacity: 0; transition: opacity 0.3s; pointer-events: none; backdrop-filter: blur(5px); }
         #guia-pausa { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.7); font-size: 0.85rem; letter-spacing: 1px; z-index: 900; opacity: 0; transition: opacity 1s; pointer-events: none; text-shadow: 0 2px 4px #000; background: rgba(0,0,0,0.4); padding: 5px 15px; border-radius: 15px; }
         
@@ -86,7 +80,6 @@
         .btn-sellar { background: linear-gradient(135deg, #00d2ff, #0077ff); border: none; padding: 15px 30px; border-radius: 30px; color: #020617; font-weight: 700; font-size: 1rem; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 15px rgba(0, 210, 255, 0.4); transition: transform 0.2s; }
         .btn-sellar:active { transform: scale(0.95); }
 
-        /* Pantalla Post-Créditos */
         #post-creditos { z-index: 200; background: #000; opacity: 0; pointer-events: none; transition: opacity 2s ease; }
     </style>
 </head>
@@ -104,36 +97,36 @@
         <button class="btn-abrir-regalo" id="btn-iniciar">Abrir Regalo 🎁</button>
     </div>
 
-    <!-- Pantalla 1: Feliz Cumpleaños -->
+    <!-- Pantalla 1: Mensaje Principal -->
     <div id="msg-cumple" class="pantalla">
-        <h1 class="titulo-feliz">¡Feliz cumpleaños, mi <span class="destello">Crespita</span>!</h1>
-        <p class="texto-mensaje">Hoy celebro tu vida y doy gracias por tenerte a mi lado. Me siento increíblemente orgulloso de ti, de tu fortaleza y de todo el <span class="destello">esfuerzo</span> que haces día a día por tu familia.</p>
-        <p class="texto-mensaje">Eres el mejor ejemplo de que cuando alguien de verdad quiere superarse, no hay límites. Eres mi inspiración, mi compañera de aventuras y el <span class="destello">amor</span> de mi vida.</p>
-        <p class="texto-mensaje texto-dorado" style="font-size: 1.1rem; margin-top: 15px;">Y como hoy es tu día, prepárate para lo que viene...</p>
+        <h1 class="titulo-feliz" id="s1-titulo">¡Feliz cumpleaños, mi <span class="destello">Crespita</span>!</h1>
+        <p class="texto-mensaje" id="s1-p1">Hoy celebro tu vida y doy gracias por tenerte a mi lado. Me siento increíblemente orgulloso de ti, de tu fortaleza y de todo el <span class="destello">esfuerzo</span> que haces día a día por tu familia.</p>
+        <p class="texto-mensaje" id="s1-p2">Eres el mejor ejemplo de que cuando alguien de verdad quiere superarse, no hay límites. Eres mi inspiración, mi compañera de aventuras y el <span class="destello">amor</span> de mi vida.</p>
+        <p class="texto-mensaje texto-dorado" id="s1-p3" style="font-size: 1.1rem; margin-top: 15px;">Y como hoy es tu día, prepárate para lo que viene...</p>
     </div>
 
     <!-- Pantalla 2: Llamitas -->
     <div id="msg-llamas" class="pantalla">
-        <h1 class="titulo-feliz" style="font-size: 2.5rem;">Ve preparando la cámara para las llamitas 🦙</h1>
+        <h1 class="titulo-feliz" id="s2-titulo" style="font-size: 2.5rem;">Ve preparando la cámara para las llamitas 🦙</h1>
     </div>
 
     <!-- Pantalla 3: Boleto de Tren -->
     <div id="msg-tren" class="pantalla">
-        <p class="texto-mensaje texto-dorado" style="margin-bottom: 0;">Con este ticket podrás obtener las siguientes vistas...</p>
+        <p class="texto-mensaje texto-dorado" id="s3-texto" style="margin-bottom: 0;">Con este ticket podrás obtener las siguientes vistas...</p>
         <div class="caja-documento"><img src="tren.png" class="img-documento" id="img-tren" alt="Boleto de Tren"></div>
     </div>
 
     <!-- Pantalla 4: Entrada a Machu Picchu -->
     <div id="msg-entrada" class="pantalla">
-        <p class="texto-mensaje texto-dorado" style="margin-bottom: 0;">Y con esta entrada obtendrás la vista más hermosa... después de tu sonrisa.</p>
+        <p class="texto-mensaje texto-dorado" id="s4-texto" style="margin-bottom: 0;">Y con esta entrada obtendrás la vista más hermosa... después de tu sonrisa.</p>
         <div class="caja-documento"><img src="entrada.png" class="img-documento" id="img-entrada" alt="Entrada Machu Picchu"></div>
     </div>
 
     <!-- Pantalla 5: Final -->
     <div id="pantalla-final" class="pantalla">
-        <h1 class="titulo-feliz" style="font-size: 2.8rem;">¡Nos vamos a <span class="destello">Machu Picchu</span>, mi amor! ⛰️</h1>
-        <p class="texto-mensaje">Espero de todo corazón que este regalo te haya gustado. Quiero hacerte feliz siempre y ver esa hermosa sonrisa tuya iluminando cada día de nuestras vidas.</p>
-        <p class="texto-mensaje texto-dorado" style="font-size: 1.1rem; margin-top: 10px;">Esta es nuestra primera maravilla del mundo juntos... y aún nos quedan seis más por conocer.</p>
+        <h1 class="titulo-feliz" id="s5-titulo" style="font-size: 2.8rem;">¡Nos vamos a <span class="destello">Machu Picchu</span>, mi amor! ⛰️</h1>
+        <p class="texto-mensaje" id="s5-p1">Espero de todo corazón que este regalo te haya gustado. Quiero hacerte feliz siempre y ver esa hermosa sonrisa tuya iluminando cada día de nuestras vidas.</p>
+        <p class="texto-mensaje texto-dorado" id="s5-p2" style="font-size: 1.1rem; margin-top: 10px;">Esta es nuestra primera maravilla del mundo juntos... y aún nos quedan seis más por conocer.</p>
         
         <div id="cont-botones-finales">
             <div id="btn-voz" class="latido" title="Mensaje de voz oculto">🎙️</div>
@@ -149,10 +142,34 @@
     </div>
 
     <div id="post-creditos" class="pantalla">
-        <p class="texto-dorado" style="font-family: 'Dancing Script', cursive; font-size: 2.5rem;">Nos vemos en Cusco...</p>
+        <p class="texto-dorado" id="texto-post" style="font-family: 'Dancing Script', cursive; font-size: 2.5rem;">Nos vemos en Cusco...</p>
     </div>
 
     <script>
+        // 0. CAMBIO AUTOMÁTICO DESDE EL 3 DE DICIEMBRE DE 2026 (DÍA DEL VIAJE A CUSCO)
+        const FECHA_VIAJE = new Date(2026, 11, 3, 0, 0, 0);
+        const params = new URLSearchParams(window.location.search);
+        const esDiaDelViaje = new Date() >= FECHA_VIAJE || params.get('preview') === 'viaje';
+
+        if (esDiaDelViaje) {
+            document.title = "¡Llegó el Día! - Rumbo a Cusco";
+            document.getElementById('btn-iniciar').innerText = "¡Llegó el Día! ✈️🏔️";
+
+            document.getElementById('s1-titulo').innerHTML = '¡Por fin llegó el día, mi <span class="destello">Crespita</span>! ✈️';
+            document.getElementById('s1-p1').innerHTML = 'Tanto tiempo esperando este momento, tachando los días en el calendario... y hoy por fin es <span class="destello">realidad</span>.';
+            document.getElementById('s1-p2').innerHTML = 'Hoy despegamos rumbo a <span class="destello">Cusco</span> para vivir juntos nuestra primera maravilla del mundo. Gracias por ser mi compañera de vida y de aventuras.';
+            document.getElementById('s1-p3').innerText = 'Alista tu abrigo y esa sonrisa hermosa... ¡porque el viaje empieza hoy!';
+
+            document.getElementById('s2-titulo').innerText = '¡Hoy sí! Prepara la cámara para las llamitas 🦙✨';
+            document.getElementById('s3-texto').innerText = 'Este ticket ya no es una promesa... ¡pronto veremos estas vistas juntos!';
+            document.getElementById('s4-texto').innerText = 'Y esta entrada nos llevará a la vista más hermosa... después de tu sonrisa.';
+
+            document.getElementById('s5-titulo').innerHTML = '¡Hoy nos vamos a <span class="destello">Cusco</span>, mi amor! ⛰️🎄';
+            document.getElementById('s5-p1').innerText = 'Llegó el momento de hacer realidad este sueño juntos. Quiero seguir coleccionando viajes, risas y recuerdos inolvidables a tu lado.';
+            document.getElementById('s5-p2').innerText = 'Nuestra primera maravilla del mundo empieza hoy... y aún nos quedan seis más por conocer.';
+            document.getElementById('texto-post').innerText = '¡Buen viaje, mi amor! Cusco nos espera... ✈️🏔️';
+        }
+
         // 1. Protector de Fuentes
         document.fonts.ready.then(() => {
             document.getElementById('cargando-txt').style.display = 'none';
@@ -193,12 +210,16 @@
         function mostrarPantalla(id) { document.getElementById(id).classList.add('activa'); }
         function ocultarPantalla(id) { document.getElementById(id).classList.remove('activa'); }
 
+        const coloresConfeti = new Date().getMonth() === 11
+            ? ['#fbbf24', '#ef4444', '#ffffff', '#10b981']
+            : ['#fbbf24', '#00d2ff', '#ffffff'];
+
         function lluviaDeConfeti(duracionEnMs) {
             const end = Date.now() + duracionEnMs;
             (function frame() {
                 if(!isPaused) {
-                    confetti({ particleCount: 3, angle: 60, spread: 60, origin: { x: 0 }, colors: ['#fbbf24', '#00d2ff', '#ffffff'] });
-                    confetti({ particleCount: 3, angle: 120, spread: 60, origin: { x: 1 }, colors: ['#fbbf24', '#00d2ff', '#ffffff'] });
+                    confetti({ particleCount: 3, angle: 60, spread: 60, origin: { x: 0 }, colors: coloresConfeti });
+                    confetti({ particleCount: 3, angle: 120, spread: 60, origin: { x: 1 }, colors: coloresConfeti });
                 }
                 if (Date.now() < end) requestAnimationFrame(frame);
             }());
@@ -240,14 +261,14 @@
             const audioVoz = document.getElementById('audio-voz');
             
             if (audioVoz.paused) {
-                audioFondo.volume = 0.02; // Volumen casi imperceptible
+                audioFondo.volume = 0.02;
                 audioVoz.play();
                 this.classList.remove('latido');
                 this.style.background = "rgba(251, 191, 36, 0.3)";
             } else {
                 audioVoz.pause();
                 audioVoz.currentTime = 0;
-                audioFondo.volume = 0.8; // Restaura volumen
+                audioFondo.volume = 0.8;
                 this.style.background = "rgba(255,255,255,0.1)";
             }
 
@@ -270,7 +291,6 @@
         async function iniciarSorpresa() {
             juegoIniciado = true;
 
-            // FRENAR LA MÚSICA DEL MURO AL INICIAR
             try { 
                 if (window.parent && window.parent.musica) window.parent.musica.pause(); 
                 if (window.top && window.top.musica) window.top.musica.pause();
@@ -282,30 +302,25 @@
             const audio = document.getElementById('audio-fondo');
             audio.volume = 0.8; audio.play().catch(e => console.log("Audio falló"));
 
-            // Escena 1: Cumpleaños
             mostrarPantalla('msg-cumple');
             lluviaDeConfeti(5000);
             await esperar(12000); 
             ocultarPantalla('msg-cumple'); 
             await esperar(1500);
 
-            // Guía de pausa visible solo en el primer video
             document.getElementById('guia-pausa').style.opacity = '1';
             setTimeout(() => { document.getElementById('guia-pausa').style.opacity = '0'; }, 8000);
 
             await reproducirVideo('video1.mp4', 1.0);
 
-            // Escena 2: Llamitas
             mostrarPantalla('msg-llamas');
             lluviaDeConfeti(2000);
             await esperar(5000); 
             ocultarPantalla('msg-llamas'); 
             await esperar(1500);
 
-            // VIDEO 2 A CÁMARA LENTA (0.5x de velocidad)
             await reproducirVideo('video2.mp4', 0.5);
 
-            // Escena 3: Tren
             mostrarPantalla('msg-tren');
             lluviaDeConfeti(3000);
             await esperar(7000); 
@@ -314,7 +329,6 @@
 
             await reproducirVideo('video3.mp4', 1.0);
 
-            // Escena 4: Entrada
             mostrarPantalla('msg-entrada');
             lluviaDeConfeti(3000);
             await esperar(7000); 
@@ -323,7 +337,6 @@
 
             await reproducirVideo('video4.mp4', 1.0);
 
-            // Escena 5: Final
             mostrarPantalla('pantalla-final');
             lluviaDeConfeti(5000);
         }
@@ -338,5 +351,6 @@
             window.location.href = 'muro.html';
         });
     </script>
+    <script src="navidad.js" defer></script>
 </body>
 </html>

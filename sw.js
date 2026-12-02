@@ -1,5 +1,5 @@
 // sw.js - El motor PWA de Giupi
-const CACHE_NAME = 'giupi-v7';
+const CACHE_NAME = 'giupi-v8';
 
 const assets = [
   '/',
@@ -18,6 +18,7 @@ const assets = [
   '/giupi-elegante.png',
   '/manifest.json',
   '/giupi-explorador.png',
+  '/navidad.js',
   '/giupi-icon.png'
 ];
 
